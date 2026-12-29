@@ -124,6 +124,15 @@ RSpec.describe 'signing in to other software with an Alaveteli account' do
     expect(page).to have_no_button('Allow')
   end
 
+  it 'refreshes a token' do
+    old = approve
+    new = request_token(grant_type: 'refresh_token',
+                        refresh_token: old['refresh_token'])
+
+    expect(token_status(new['access_token'])).to eq(200)
+    expect(token_status(old['access_token'])).to eq(401)
+  end
+
   it 'does not store tokens in plain text' do
     token = approve['access_token']
 

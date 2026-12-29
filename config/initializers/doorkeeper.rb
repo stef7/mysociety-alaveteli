@@ -10,6 +10,7 @@ Doorkeeper.configure do
   default_scopes :read
   grant_flows %w[authorization_code]
   force_pkce
+  use_refresh_token
   hash_token_secrets
   hash_application_secrets
 
