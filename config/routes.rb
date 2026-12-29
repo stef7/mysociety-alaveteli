@@ -28,6 +28,10 @@ end
 Rails.application.routes.draw do
   draw :redirects
 
+  constraints ->(_) { AlaveteliConfiguration.enable_oauth } do
+    use_doorkeeper { skip_controllers :applications }
+  end
+
   mount Sidekiq::Web => '/sidekiq', constraints: AdminConstraint.new
 
   root to: 'general#frontpage'
