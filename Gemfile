@@ -105,11 +105,11 @@ gem 'icalendar', '~> 2.14.0'
 gem 'image_processing', '~> 2.3'
 gem 'mini_magick', '~> 5.4'
 gem 'jquery-rails', '~> 4.6.1'
-gem 'jquery-ui-rails', '~> 6.0.0'
+gem 'jquery-ui-rails', '~> 8.0.0'
 gem 'json', '~> 2.21.2'
 gem 'holidays', '~> 11.9.1'
 gem 'iso_country_codes', '~> 0.7.8'
-gem 'mail', '~> 2.8.1'
+gem 'mail', '~> 2.9.1'
 gem 'maxmind-db', '~> 1.5.0'
 gem 'marcel', '~> 1.2'
 gem 'nokogiri', '~> 1.19.4'
@@ -168,7 +168,7 @@ gem 'money', '~> 7.2.0'
 gem 'mime-types', '< 4.0.0', require: false
 
 # Assets
-gem 'bootstrap-sass', '~> 2.3.2.2', require: 'bootstrap-sass/engine'
+gem 'bootstrap-sass', '~> 3.4.1', require: 'bootstrap-sass/engine'
 gem 'dartsass-sprockets', '~> 3.2.1'
 gem 'sprockets', '~> 4.4.1'
 # Modern Assets
