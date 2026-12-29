@@ -4,6 +4,7 @@
 #
 Doorkeeper.configure do
   base_controller 'ApplicationController'
+  access_token_class 'OauthAccessToken'
 
   resource_owner_authenticator { current_user || ask_to_login }
 

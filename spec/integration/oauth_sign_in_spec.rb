@@ -133,6 +133,20 @@ RSpec.describe 'signing in to other software with an Alaveteli account' do
     expect(token_status(old['access_token'])).to eq(401)
   end
 
+  it 'refuses the token of a banned user' do
+    token = approve['access_token']
+    user.update!(ban_text: 'Banned')
+
+    expect(token_status(token)).to eq(401)
+  end
+
+  it 'refuses the token of a closed account' do
+    token = approve['access_token']
+    user.close!
+
+    expect(token_status(token)).to eq(401)
+  end
+
   it 'does not store tokens in plain text' do
     token = approve['access_token']
 
