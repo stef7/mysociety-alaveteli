@@ -138,6 +138,18 @@ RSpec.describe 'signing in to other software with an Alaveteli account' do
     expect(page).to have_no_button('Allow')
   end
 
+  it 'lets the user revoke access from their profile' do
+    token = approve['access_token']
+
+    visit show_user_profile_path(url_name: user.url_name)
+    click_link 'Connected software'
+    expect(page).to have_content('client.example: FOI Helper')
+    click_button 'Revoke'
+
+    expect(page).to have_no_content('client.example: FOI Helper')
+    expect(token_status(token)).to eq(401)
+  end
+
   it 'refreshes a token' do
     old = approve
     new = request_token(grant_type: 'refresh_token',
@@ -189,6 +201,13 @@ RSpec.describe 'signing in to other software with an Alaveteli account' do
         page.status_code
       end
       expect(statuses).to all(eq(404))
+    end
+
+    it 'does not link to connected software' do
+      using_session(login(user)) do
+        visit show_user_profile_path(url_name: user.url_name)
+        expect(page).to have_no_link('Connected software')
+      end
     end
   end
 end
