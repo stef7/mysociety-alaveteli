@@ -1,0 +1,16 @@
+en:
+  doorkeeper:
+    authorizations:
+      buttons:
+        authorize: 'Allow'
+      new:
+        title: 'Connect your account'
+        prompt: 'Allow %{client_name} to use your account?'
+        able_to: 'It will be able to:'
+    authorized_applications:
+      index:
+        title: 'Connected software'
+        application: 'Name'
+        created_at: 'Added to this site'
+    scopes:
+      read: 'Read public information on this site'
