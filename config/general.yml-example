@@ -880,6 +880,15 @@ ENABLE_WIDGETS: false
 # ---
 ENABLE_TWO_FACTOR_AUTH: false
 
+# Let users sign in to other software, such as AI tools, with their Alaveteli
+# account. Each user chooses which software to allow, and can revoke it from
+# their profile. It can only read public information.
+#
+# ENABLE_OAUTH – Boolean (default: false)
+#
+# ---
+ENABLE_OAUTH: false
+
 # Enable referral of requests to external reviewers. This is likely to be an
 # Information Commissioner or similar.
 #
