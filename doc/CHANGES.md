@@ -2,6 +2,8 @@
 
 ## Highlighted Features
 
+* Let users sign in to other software with their Alaveteli account, using OAuth
+  (off unless `ENABLE_OAUTH` is set)
 * Handle array return value for auto-submitted mail header (gfrmin)
 * Restore logging of :email parameters (Gareth Rees)
 * Edit the prominence of requests and messages in their own admin forms
