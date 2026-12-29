@@ -107,6 +107,20 @@ RSpec.describe 'signing in to other software with an Alaveteli account' do
     expect(page).to have_button('Allow')
   end
 
+  context 'when the software runs on the computer of the user' do
+    let(:redirect_uri) { 'http://localhost/' }
+
+    it 'can return to any port there' do
+      authorize_params[:redirect_uri] = 'http://localhost:5123/'
+      start
+      sign_in
+      click_button 'Allow'
+
+      expect(current_url).to start_with('http://localhost:5123/?')
+      expect(callback_params).to include('code')
+    end
+  end
+
   it 'does not issue a code when the user says no' do
     start
     sign_in

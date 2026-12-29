@@ -21,4 +21,7 @@ Doorkeeper.configure do
   # Software identifies itself with the URL of a document on its own site, so
   # nobody has to register it here.
   use_client_id_metadata_documents scopes: %w[read]
+
+  # Software running on the user's own computer returns to an address there
+  allow_http_loopback_redirect_uris true
 end
